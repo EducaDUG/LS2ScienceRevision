@@ -1,9 +1,9 @@
 export default async function handler(req, res) {
-  // --- THE GUEST LIST ---
+  // --- THE GUEST LIST (Allowed URLs) ---
   const allowedOrigins = [
-    "https://ls-2-science-revision.vercel.app",  // Your Vercel App
-    "https://educadug.github.io",                // <--- ADD THIS! Your GitHub Pages
-    "http://localhost:3000"
+    "https://ls-2-science-revision.vercel.app",               // Your Vercel App
+    "https://educadug.github.io",                             // Old GitHub (Optional)
+    "https://mrguevaracga.github.io"                          // <--- NEW! Your new GitHub
   ];
 
   const origin = req.headers.origin || "";
@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     res.setHeader("Access-Control-Allow-Origin", origin);
   }
 
-  // Standard setup...
+  // --- STANDARD SETUP BELOW (Do not change) ---
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
